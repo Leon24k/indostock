@@ -2,7 +2,7 @@ import { addDays, idxAtOrBefore } from "./indicators";
 
 // ============================================================
 // Fundamental point-in-time: hitung rasio (PER, PBV, ROE, dst)
-// untuk tanggal historis TANPA lookahead bias — hanya memakai
+// untuk tanggal historis TANPA lookahead bias: hanya memakai
 // laporan keuangan yang sudah "tersedia" (end_date + lag publikasi).
 // ============================================================
 

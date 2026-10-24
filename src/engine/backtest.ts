@@ -9,7 +9,7 @@ import {
 } from "./metrics";
 
 // ============================================================
-// Backtest engine — murni TypeScript, berjalan di browser.
+// Backtest engine: murni TypeScript, berjalan di browser.
 //
 // Konvensi realisme:
 // - Mode saham tunggal: sinyal dihitung dari data s.d. bar t,

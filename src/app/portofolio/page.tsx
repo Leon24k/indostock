@@ -234,8 +234,8 @@ export default function PortfolioPage() {
   if (!configured) {
     return (
       <Notice tone="info">
-        <b>Mode demo.</b> Paper trading butuh Supabase + login Google agar portofolio tersimpan —
-        belum tersedia sebelum konfigurasi. Fitur lain (dashboard, screener, detail saham,
+        <b>Mode demo.</b> Paper trading butuh Supabase + login Google agar portofolio tersimpan,
+        dan belum tersedia sebelum konfigurasi. Fitur lain (dashboard, screener, detail saham,
         backtest) bisa dicoba penuh dengan data sintetis.
       </Notice>
     );
@@ -247,7 +247,7 @@ export default function PortfolioPage() {
       <Card className="mx-auto max-w-lg">
         <EmptyState
           title="Portofolio simulasi butuh login"
-          hint="Masuk dengan Google untuk membuat portofolio virtual, mencatat transaksi beli/jual, dan melacak PnL — tanpa uang nyata."
+          hint="Masuk dengan Google untuk membuat portofolio virtual, mencatat transaksi beli/jual, dan melacak PnL tanpa uang nyata."
           action={
             <Link href="/login" className="rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-zinc-950 hover:brightness-110">
               Masuk dengan Google
@@ -264,7 +264,7 @@ export default function PortfolioPage() {
         <div>
           <h1 className="text-xl font-bold tracking-tight">Portofolio Simulasi</h1>
           <p className="mt-1 text-sm text-ink2">
-            Trading virtual dengan harga pasar terkini — eksekusi tervalidasi server (kas &amp; lot).
+            Trading virtual dengan harga pasar terkini, eksekusi tervalidasi server (kas &amp; lot).
           </p>
         </div>
         <Button variant="outline" size="sm" onClick={() => { loadAll(); if (activeId) loadTrades(activeId); }}>

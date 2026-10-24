@@ -63,7 +63,7 @@ async function ingestQuotes() {
     rows += await upsert("quotes_latest", quotes, "symbol");
     console.log(`quotes(screen): ${list.length} emiten diperbarui`);
 
-    // Fase 2: quote batch — melengkapi volume/OHLC/SMA/market_state
+    // Fase 2: quote batch, melengkapi volume/OHLC/SMA/market_state
     // (kolom yang tidak dikirim akan mempertahankan nilai lama di upsert PostgREST).
     const allSyms = (await restGet<{ symbol: string}[]>("/stocks?select=symbol&order=market_cap.desc.nullslast")).map((s) => s.symbol);
     const quoteCols: Record<string, unknown>[] = [];
@@ -221,7 +221,7 @@ async function ingestHistory(symbols?: string[]) {
       );
       for (const a of agg) if (a.last) lastDates.set(a.symbol, a.last);
     } catch {
-      console.warn("gagal ambil last date — akan pakai periode penuh");
+      console.warn("gagal ambil last date, akan pakai periode penuh");
     }
     const today = new Date();
     console.log(`history: ${syms.length} simbol`);

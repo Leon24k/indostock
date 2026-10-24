@@ -37,7 +37,7 @@ export function Nav() {
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
       {!configured ? (
         <div className="border-b border-accent2 bg-accent/10 px-4 py-1.5 text-center text-[11px] font-medium text-amber-200/90">
-          Mode demo — harga &amp; laporan keuangan adalah data sintetis untuk pratinjau UI.
+          Mode demo: harga &amp; laporan keuangan adalah data sintetis untuk pratinjau UI.
           Konfigurasikan Supabase untuk data IDX riil (lihat README).
         </div>
       ) : null}

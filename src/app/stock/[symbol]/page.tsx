@@ -77,7 +77,7 @@ export default function StockPage() {
     if (!candles || candles.length < 2) return null;
     const last = candles[candles.length - 1];
     const pct = (days: number): string => {
-      if (candles.length < 2) return "—";
+      if (candles.length < 2) return "-";
       const target = new Date(last.date + "T00:00:00Z");
       target.setUTCDate(target.getUTCDate() - days);
       const iso = target.toISOString().slice(0, 10);
@@ -126,7 +126,7 @@ export default function StockPage() {
             <WatchStar symbol={symbol} starred={starred} onChange={setStarred} />
           </div>
           <div className="mt-1 text-sm text-ink2">
-            {info?.name ?? "—"} {info?.sector ? `· ${info.sector}` : ""}
+            {info?.name ?? "-"} {info?.sector ? `· ${info.sector}` : ""}
           </div>
         </div>
         <div className="text-right">
@@ -175,18 +175,18 @@ export default function StockPage() {
             <M label="PER (forward)" value={fmtNum(info?.pe_forward ?? null, 1)} />
             <M label="PBV" value={fmtNum(info?.price_to_book ?? null, 2)} />
             <M label="PEG" value={fmtNum(info?.peg ?? null, 2)} />
-            <M label="ROE" value={info?.roe_pct != null ? `${fmtNum(info.roe_pct, 1)}%` : "—"} />
-            <M label="ROA" value={info?.roa_pct != null ? `${fmtNum(info.roa_pct, 1)}%` : "—"} />
-            <M label="Margin Bersih" value={info?.net_margin_pct != null ? `${fmtNum(info.net_margin_pct, 1)}%` : "—"} />
+            <M label="ROE" value={info?.roe_pct != null ? `${fmtNum(info.roe_pct, 1)}%` : "-"} />
+            <M label="ROA" value={info?.roa_pct != null ? `${fmtNum(info.roa_pct, 1)}%` : "-"} />
+            <M label="Margin Bersih" value={info?.net_margin_pct != null ? `${fmtNum(info.net_margin_pct, 1)}%` : "-"} />
             <M label="DER" value={fmtNum(info?.debt_to_equity ?? null, 2)} />
-            <M label="Div Yield" value={info?.dividend_yield_pct != null ? `${fmtNum(info.dividend_yield_pct, 2)}%` : "—"} />
-            <M label="Payout Ratio" value={info?.payout_ratio_pct != null ? `${fmtNum(info.payout_ratio_pct, 1)}%` : "—"} />
+            <M label="Div Yield" value={info?.dividend_yield_pct != null ? `${fmtNum(info.dividend_yield_pct, 2)}%` : "-"} />
+            <M label="Payout Ratio" value={info?.payout_ratio_pct != null ? `${fmtNum(info.payout_ratio_pct, 1)}%` : "-"} />
             <M label="EPS (TTM)" value={fmtRp(info?.eps_ttm ?? null)} />
             <M label="Nilai Buku/Saham" value={fmtRp(info?.book_value ?? null)} />
             <M label="Kapitalisasi" value={fmtRpCompact(info?.market_cap ?? null)} />
-            <M label="Range 52M" value={info ? `${fmtNum(info.week52_low, 0)} – ${fmtNum(info.week52_high, 0)}` : "—"} />
-            <M label="Pertumb. Pendapatan" value={info?.revenue_growth_pct != null ? `${fmtNum(info.revenue_growth_pct, 1)}%` : "—"} />
-            <M label="Pertumb. Laba" value={info?.earnings_growth_pct != null ? `${fmtNum(info.earnings_growth_pct, 1)}%` : "—"} />
+            <M label="Range 52M" value={info ? `${fmtNum(info.week52_low, 0)} – ${fmtNum(info.week52_high, 0)}` : "-"} />
+            <M label="Pertumb. Pendapatan" value={info?.revenue_growth_pct != null ? `${fmtNum(info.revenue_growth_pct, 1)}%` : "-"} />
+            <M label="Pertumb. Laba" value={info?.earnings_growth_pct != null ? `${fmtNum(info.earnings_growth_pct, 1)}%` : "-"} />
           </div>
           {info?.recommendation ? (
             <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-ink2">
@@ -205,7 +205,7 @@ export default function StockPage() {
           <div className="max-h-80 overflow-y-auto">
             {dividends.length === 0 ? (
               <div className="px-4 py-6 text-xs text-ink3">
-                Tidak ada riwayat dividen (atau belum di-injest — jalankan ingest:dividends).
+                Tidak ada riwayat dividen (atau belum di-injest; jalankan ingest:dividends).
               </div>
             ) : (
               <table className="w-full text-sm">

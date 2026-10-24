@@ -1,5 +1,5 @@
 -- ============================================================
--- indo-stock — Skema database Supabase
+-- indo-stock | Skema database Supabase
 -- Jalankan seluruh file ini di Supabase Dashboard > SQL Editor
 -- ============================================================
 

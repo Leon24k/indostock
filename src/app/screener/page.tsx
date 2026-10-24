@@ -256,7 +256,7 @@ export default function ScreenerPage() {
                       </Link>
                     </td>
                     <td className="max-w-56 truncate px-3 py-2 text-ink2">{r.name}</td>
-                    <td className="max-w-36 truncate px-3 py-2 text-ink3">{r.sector ?? "—"}</td>
+                    <td className="max-w-36 truncate px-3 py-2 text-ink3">{r.sector ?? "-"}</td>
                     <td className="num px-3 py-2 text-right">{fmtRp(r.price)}</td>
                     <td className={`num px-3 py-2 text-right ${dirClass(r.change_pct)}`}>
                       {fmtPct(r.change_pct)}
@@ -271,7 +271,7 @@ export default function ScreenerPage() {
                       {fmtNum(r.revenue_growth_pct, 1)}
                     </td>
                     <td className="num px-3 py-2 text-right text-ink2">
-                      {r.market_cap ? `${fmtNum(r.market_cap / 1e12, 1)} T` : "—"}
+                      {r.market_cap ? `${fmtNum(r.market_cap / 1e12, 1)} T` : "-"}
                     </td>
                   </tr>
                 ))}

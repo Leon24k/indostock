@@ -16,12 +16,12 @@ const bulan = [
 ];
 
 export function fmtRp(n: number | null | undefined): string {
-  if (n == null || !isFinite(n)) return "—";
+  if (n == null || !isFinite(n)) return "-";
   return idr.format(n);
 }
 
 export function fmtRpCompact(n: number | null | undefined): string {
-  if (n == null || !isFinite(n)) return "—";
+  if (n == null || !isFinite(n)) return "-";
   const a = Math.abs(n);
   if (a >= 1e12) return `Rp ${num2.format(n / 1e12)} T`;
   if (a >= 1e9) return `Rp ${num2.format(n / 1e9)} M`;
@@ -31,27 +31,27 @@ export function fmtRpCompact(n: number | null | undefined): string {
 }
 
 export function fmtNum(n: number | null | undefined, digits = 2): string {
-  if (n == null || !isFinite(n)) return "—";
+  if (n == null || !isFinite(n)) return "-";
   if (Math.abs(n) >= 1e12) return `${num2.format(n / 1e12)} T`;
   if (Math.abs(n) >= 1e9) return `${num2.format(n / 1e9)} M`;
   return digits === 0 ? num0.format(n) : num2.format(n);
 }
 
 export function fmtPct(n: number | null | undefined, digits = 2): string {
-  if (n == null || !isFinite(n)) return "—";
+  if (n == null || !isFinite(n)) return "-";
   const v = digits === 0 ? num0.format(n) : num2.format(n);
   return `${n > 0 ? "+" : ""}${v}%`;
 }
 
 export function fmtDate(iso: string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
   if (isNaN(d.getTime())) return iso;
   return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
 }
 
 export function fmtDateTime(iso: string | null | undefined): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const d = new Date(iso);
   if (isNaN(d.getTime())) return iso;
   const hh = String(d.getHours()).padStart(2, "0");

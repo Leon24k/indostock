@@ -3,7 +3,7 @@ import { Nav } from "@/components/nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "indo-stock — Riset & Backtest Saham Indonesia",
+  title: "indo-stock | Riset & Backtest Saham Indonesia",
   description:
     "Screener fundamental, backtest strategi, dan simulasi trading untuk seluruh saham IDX.",
 };
@@ -32,7 +32,7 @@ export default function RootLayout({
         <main className="mx-auto max-w-[1440px] px-4 py-6">{children}</main>
         <footer className="mx-auto max-w-[1440px] px-4 pb-10 pt-4">
           <p className="text-[11px] leading-relaxed text-ink3">
-            Data: Yahoo Finance / MSN / IDX via fzn0x/idx — untuk riset pribadi, bukan nasihat
+            Data: Yahoo Finance / MSN / IDX via fzn0x/idx, untuk riset pribadi, bukan nasihat
             investasi. Hasil backtest tidak menjamin performa masa depan; asumsi dan bias
             metode ditampilkan pada halaman Backtest.
           </p>

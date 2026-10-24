@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
   }
   const list = symbols.split(",").map((s) => s.trim().toUpperCase()).slice(0, 30);
 
-  // Mode demo: Supabase belum dikonfigurasi — data sintetis.
+  // Mode demo: Supabase belum dikonfigurasi, data sintetis.
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
     return NextResponse.json({ quotes: demo.demoQuotes(list), source: "demo" });
   }

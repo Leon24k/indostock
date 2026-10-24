@@ -1,4 +1,4 @@
-// Indikator teknikal — semua mengembalikan array sepanjang input, NaN jika belum terdefinisi.
+// Indikator teknikal: semua mengembalikan array sepanjang input, NaN jika belum terdefinisi.
 
 export function sma(v: number[], p: number): number[] {
   const out = new Array<number>(v.length).fill(NaN);

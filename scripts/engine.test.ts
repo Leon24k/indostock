@@ -1,4 +1,4 @@
-// Uji sanity engine backtest — jalankan: npm run test:engine
+// Uji sanity engine backtest, jalankan: npm run test:engine
 import {
   sma,
   ema,

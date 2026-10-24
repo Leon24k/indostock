@@ -31,12 +31,12 @@ export function BacktestResults({ result }: { result: BacktestResult }) {
         <MetricCard label="Sortino" value={fmtNum(m.sortino)} />
         <MetricCard label="Max Drawdown" value={fmtPct(m.maxDrawdown * 100)} sub={`${Math.round(m.maxDDDurationDays)} hari`} tone={m.maxDrawdown} />
         <MetricCard label="Volatilitas" value={fmtPct(m.volatility * 100)} />
-        <MetricCard label="Win Rate" value={m.winRate != null ? fmtPct(m.winRate * 100, 1) : "—"} sub={`${m.numTrades} transaksi`} />
-        <MetricCard label="Profit Factor" value={m.profitFactor != null ? fmtNum(m.profitFactor) : "—"} />
-        <MetricCard label="Rata2 Win / Loss" value={m.avgWin != null && m.avgLoss != null ? `${fmtRpCompact(m.avgWin)} / ${fmtRpCompact(m.avgLoss)}` : "—"} />
+        <MetricCard label="Win Rate" value={m.winRate != null ? fmtPct(m.winRate * 100, 1) : "-"} sub={`${m.numTrades} transaksi`} />
+        <MetricCard label="Profit Factor" value={m.profitFactor != null ? fmtNum(m.profitFactor) : "-"} />
+        <MetricCard label="Rata2 Win / Loss" value={m.avgWin != null && m.avgLoss != null ? `${fmtRpCompact(m.avgWin)} / ${fmtRpCompact(m.avgLoss)}` : "-"} />
         <MetricCard label="Exposure" value={fmtPct(m.exposure * 100, 0)} />
-        <MetricCard label="Turnover / Tahun" value={m.turnoverAnnual != null ? `${fmtNum(m.turnoverAnnual, 1)}×` : "—"} />
-        <MetricCard label="Bulan Terbaik / Terburuk" value={m.bestMonth != null && m.worstMonth != null ? `${fmtPct(m.bestMonth * 100, 1)} / ${fmtPct(m.worstMonth * 100, 1)}` : "—"} />
+        <MetricCard label="Turnover / Tahun" value={m.turnoverAnnual != null ? `${fmtNum(m.turnoverAnnual, 1)}×` : "-"} />
+        <MetricCard label="Bulan Terbaik / Terburuk" value={m.bestMonth != null && m.worstMonth != null ? `${fmtPct(m.bestMonth * 100, 1)} / ${fmtPct(m.worstMonth * 100, 1)}` : "-"} />
       </div>
 
       <Card className="p-4">
@@ -178,7 +178,7 @@ export function BacktestResults({ result }: { result: BacktestResult }) {
         <b>Metodologi & asumsi.</b> Return dihitung dari harga penutupan yang disesuaikan split
         &amp; dividen (total return). Mode saham tunggal: sinyal bar t dieksekusi penutupan bar
         t+1. Mode rotasi: rebalancing pada penutupan, lot {result.config.mode === "rotation" ? result.config.lotSize : 100} lembar.
-        Rasio fundamental dihitung point-in-time — hanya laporan keuangan yang telah dipublikasikan
+        Rasio fundamental dihitung point-in-time: hanya laporan keuangan yang telah dipublikasikan
         (lag 60 hari) yang dipakai. Universe diambil dari emiten yang tercatat saat ini
         (ada survivorship bias). Backtest bukan jaminan performa masa depan.
       </Notice>

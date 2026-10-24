@@ -257,7 +257,7 @@ export default function BacktestPage() {
   async function saveResult() {
     if (!result) return;
     if (!configured) {
-      setSaveMsg("Mode demo — menyimpan hasil butuh Supabase + login Google.");
+      setSaveMsg("Mode demo: menyimpan hasil butuh Supabase + login Google.");
       return;
     }
     const supabase = getSupabase();
@@ -306,7 +306,7 @@ export default function BacktestPage() {
       <div>
         <h1 className="text-xl font-bold tracking-tight">Backtest Strategi</h1>
         <p className="mt-1 text-sm text-ink2">
-          Uji strategi pada data historis seluruh emiten IDX — harga harian, laporan keuangan
+          Uji strategi pada data historis seluruh emiten IDX: harga harian, laporan keuangan
           kuartalan, dan dividen. Perhitungan berjalan penuh di browser Anda.
         </p>
       </div>
@@ -409,7 +409,7 @@ export default function BacktestPage() {
                 <>
                   <Notice tone="info">
                     Setiap rebalancing, strategi memilih <b>{topN || 10} saham terbaik</b> dari
-                    emiten yang lolos filter — dinilai ulang dengan rasio fundamental saat itu
+                    emiten yang lolos filter, dinilai ulang dengan rasio fundamental saat itu
                     (point-in-time, tanpa lookahead).
                   </Notice>
                   <div className="grid grid-cols-2 gap-2">
@@ -500,7 +500,7 @@ export default function BacktestPage() {
                     </Field>
                     <p className="mt-2 text-[11px] leading-relaxed text-ink3">
                       Maksimal 300 emiten teratas (sesuai kapitalisasi) diunduh per run untuk
-                      menjaga kecepatan. Universe dari listing saat ini — ada survivorship bias.
+                      menjaga kecepatan. Universe dari listing saat ini (ada survivorship bias).
                     </p>
                   </div>
                 </>
@@ -605,7 +605,7 @@ export default function BacktestPage() {
                 <div className="text-sm font-medium text-ink">Hasil akan tampil di sini</div>
                 <p className="max-w-md text-xs leading-relaxed text-ink2">
                   Mulai dari preset: <b>Rotasi Portofolio</b> dengan PER maks 15, ROE min 12%,
-                  ranking PER÷ROE, 10 saham, rebalancing kuartalan — strategi value-quality
+                  ranking PER÷ROE, 10 saham, rebalancing kuartalan: strategi value-quality
                   klasik untuk IHSG. Atau uji <b>Saham Tunggal</b> seperti golden cross BBCA.
                 </p>
                 <p className="text-[11px] text-ink3">

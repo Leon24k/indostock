@@ -1,10 +1,10 @@
-# DESIGN.md — indo-stock
+# DESIGN.md · indo-stock
 
 Dokumentasi visual world yang terbangun (ditulis dari kode yang ada).
 
 ## World
 
-Terminal riset IDX padat-data, tema gelap hangat. Mode: **Operate** — tool menghilang di
+Terminal riset IDX padat-data, tema gelap hangat. Mode: **Operate**, tool menghilang di
 balik tugas; kepadatan dan konsistensi mengalahkan ekspresi.
 
 ## Token
@@ -19,7 +19,7 @@ balik tugas; kepadatan dan konsistensi mengalahkan ekspresi.
 | `--color-down` | `#f87171` | arah turun, badge JUAL |
 | `--color-accent` | `#fbbf24` | aksi utama, link aktif, kurva strategi, fokus |
 
-Warna hanyalah bahasa arah/aksi — tidak ada gradien, glow, atau warna dekoratif.
+Warna hanyalah bahasa arah/aksi: tidak ada gradien, glow, atau warna dekoratif.
 Hover tombol primary memakai `brightness`, bukan perubahan warna teks.
 
 ## Tipografi
@@ -37,7 +37,7 @@ heading kartu 14px semibold, body 14px, label 11–12px; rasio rapat khas produc
 - **Form**: `Field` (label + hint) mengelilingi `Input`/`Select` latar panel2.
 - **Tabel**: header sticky uppercase 11px, baris hover panel2, angka rata kanan tabular;
   paginasi di kaki kartu.
-- **Metrik**: kartu kecil (MetricCard/Stat) — nilai besar semibold, label 11px, sub-metrik;
+- **Metrik**: kartu kecil (MetricCard/Stat) dengan nilai besar semibold, label 11px, sub-metrik;
   tanpa ikon dekoratif.
 - **Notice** tone warn/error/info; **EmptyState** selalu menjelaskan langkah pemulihan.
 - **Chart**: lightweight-charts, grid rambut transparan, candlestick hijau/merah, volume
@@ -59,7 +59,7 @@ dulu"). Disclaimer metodologi backtest tampil di setiap hasil.
 
 Kontainer maks 1440px. Dashboard: grid 3 kartu ringkasan + 3 kartu movers. Screener: panel
 filter grid responsif (2→9 kolom) di atas tabel min-1100px scroll-x. Backtest: dua kolom
-asimetris `[380px_1fr]` — form kiri, hasil kanan; mobile menumpuk. Portofolio: `[1fr_340px]`.
+asimetris `[380px_1fr]` dengan form kiri, hasil kanan; mobile menumpuk. Portofolio: `[1fr_340px]`.
 
 ## Dilarang dalam world ini
 

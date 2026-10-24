@@ -1,4 +1,4 @@
-// MODE DEMO — dataset sintetis deterministik (bukan data riil).
+// MODE DEMO: dataset sintetis deterministik (bukan data riil).
 // Dipakai hanya jika Supabase belum dikonfigurasi, supaya UI/flow bisa
 // dicoba lokal tanpa setup. Semua nilai di-generate dari seed per simbol.
 import { sma } from "@/engine/indicators";

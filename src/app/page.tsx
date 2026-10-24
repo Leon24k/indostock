@@ -66,14 +66,14 @@ export default function DashboardPage() {
           {ihsg || rows ? (
             <Stat
               label="IHSG · IDX Composite"
-              value={fmtNum(ihsg?.price ?? null, 2).replace("—", "…")}
+              value={ihsg?.price != null ? fmtNum(ihsg.price, 2) : "…"}
               sub={
                 ihsg?.change_pct != null ? (
                   <span className={dirClass(ihsg.change_pct)}>
                     {fmtPct(ihsg.change_pct)} hari ini · {ihsg.market_state ?? ""}
                   </span>
                 ) : (
-                  "Live quote tidak tersedia — menunggu refresh"
+                  "Live quote tidak tersedia, menunggu refresh"
                 )
               }
             />

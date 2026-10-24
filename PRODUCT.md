@@ -17,7 +17,7 @@ Backtest engine TypeScript berjalan client-side (tanpa biaya server).
 
 [ASUMSI dari brief] Investor ritel Indonesia aktif di bursa IDX (Bahasa Indonesia), yang ingin:
 (1) memindai saham berdasarkan fundamental (PER, PBV, ROE, payout, dll.), (2) menguji strategi
-trading/rotasi portofolio secara historis — fokus utama produk, (3) melatih eksekusi lewat
+trading/rotasi portofolio secara historis (fokus utama produk), (3) melatih eksekusi lewat
 simulasi trading tanpa uang nyata. Mengakses dari desktop saat riset, kadang mobile.
 
 ## Product Purpose
@@ -30,14 +30,14 @@ lalu mencobanya di portofolio simulasi.
 ## Positioning
 
 Backtest strategi fundamental point-in-time (laporan keuangan per kuartal dengan lag publikasi)
-untuk pasar Indonesia — hal yang tidak dimiliki screener/simulator generik. Data digerakkan oleh
+untuk pasar Indonesia: hal yang tidak dimiliki screener/simulator generik. Data digerakkan oleh
 `fzn0x/idx` (Yahoo/MSN/IDX) lewat otomasi GitHub Actions.
 
 ## Operating Context
 
 - Jam riset: malam/akhir pekan setelah bursa tutup; data harian (bukan realtime tick).
 - Istilah lokal: IHSG, lapkeu, lot (100 lembar), bandar tidak dipakai di UI v1.
-- Sumber data pribadi/non-komersial (ToS Yahoo) — untuk riset pribadi, bukan sinyal jual-beli.
+- Sumber data pribadi/non-komersial (ToS Yahoo), untuk riset pribadi, bukan sinyal jual-beli.
 
 ## Capabilities and Constraints
 
