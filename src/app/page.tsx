@@ -1,196 +1,264 @@
 "use client";
 
-import { Card, CardHead, EmptyState, Notice, Skeleton, Stat } from "@/components/ui";
-import { fetchIngestLog, fetchScreener, supabaseConfigured } from "@/lib/api";
-import { dirClass, fmtDateTime, fmtNum, fmtPct, fmtRp, fmtRpCompact } from "@/lib/format";
-import type { IngestLogRow, LiveQuote, ScreenerRow } from "@/lib/types";
+import { Button } from "@/components/ui";
+import { ArrowRight, Check, Github } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-export default function DashboardPage() {
-  const [rows, setRows] = useState<ScreenerRow[] | null>(null);
-  const [ihsg, setIhsg] = useState<LiveQuote | null>(null);
-  const [log, setLog] = useState<IngestLogRow[]>([]);
-  const [err, setErr] = useState<string | null>(null);
-
+function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [vis, setVis] = useState(false);
   useEffect(() => {
-    fetchScreener()
-      .then(setRows)
-      .catch((e) => setErr(String(e.message ?? e)));
-    fetchIngestLog(8).then(setLog).catch(() => {});
-    fetch("/api/quote?symbols=%5EJKSE")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => setIhsg(j?.quotes?.["^JKSE"] ?? null))
-      .catch(() => {});
-  }, []);
-
-  const stats = useMemo(() => {
-    if (!rows) return null;
-    const withChg = rows.filter((r) => r.change_pct != null && r.price != null);
-    const advancing = withChg.filter((r) => (r.change_pct ?? 0) > 0).length;
-    const declining = withChg.filter((r) => (r.change_pct ?? 0) < 0).length;
-    const liquid = withChg.filter((r) => (r.value ?? 0) > 1e9);
-    const gainers = [...liquid].sort((a, b) => (b.change_pct ?? 0) - (a.change_pct ?? 0)).slice(0, 8);
-    const losers = [...liquid].sort((a, b) => (a.change_pct ?? 0) - (b.change_pct ?? 0)).slice(0, 8);
-    const active = [...liquid].sort((a, b) => (b.value ?? 0) - (a.value ?? 0)).slice(0, 8);
-    return { advancing, declining, total: withChg.length, gainers, losers, active };
-  }, [rows]);
-
-  if (!supabaseConfigured()) {
-    // Mode demo: data sintetis dimuat lewat api.ts; banner status ada di navigasi.
-  } else if (err) {
-    return (
-      <div className="mx-auto max-w-2xl py-10">
-        <Notice tone="error">
-          Gagal memuat data: {err}. Pastikan migrasi awal <code>supabase/migrations</code> sudah dijalankan
-          dan ingestion sudah berjalan minimal sekali.
-        </Notice>
-      </div>
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setVis(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setVis(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 },
     );
-  }
-
-  const lastPrice = log.find((l) => l.kind === "quotes");
-  const lastFund = log.find((l) => l.kind === "financials" || l.kind === "fundamentals");
-
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   return (
-    <div className="space-y-5">
-      <div>
-        <h1 className="text-xl font-bold tracking-tight">Dashboard Pasar</h1>
-        <p className="mt-1 text-sm text-ink2">
-          Ringkasan IHSG dan emiten teraktif dari data ingestion terakhir.
-        </p>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card className="p-5">
-          {ihsg || rows ? (
-            <Stat
-              label="IHSG · IDX Composite"
-              value={ihsg?.price != null ? fmtNum(ihsg.price, 2) : "…"}
-              sub={
-                ihsg?.change_pct != null ? (
-                  <span className={dirClass(ihsg.change_pct)}>
-                    {fmtPct(ihsg.change_pct)} hari ini · {ihsg.market_state ?? ""}
-                  </span>
-                ) : (
-                  "Live quote tidak tersedia, menunggu refresh"
-                )
-              }
-            />
-          ) : (
-            <Skeleton className="h-14" />
-          )}
-        </Card>
-        <Card className="p-5">
-          {stats ? (
-            <div>
-              <Stat
-                label="Lebar Pasar"
-                value={`${stats.advancing} naik · ${stats.declining} turun`}
-                sub={`dari ${stats.total} emiten terpantau`}
-              />
-              <div className="mt-3 flex h-1.5 overflow-hidden rounded-full bg-down/60">
-                <div
-                  className="bg-up"
-                  style={{
-                    width: `${(stats.advancing / Math.max(1, stats.total)) * 100}%`,
-                  }}
-                />
-              </div>
-            </div>
-          ) : (
-            <Skeleton className="h-14" />
-          )}
-        </Card>
-        <Card className="p-5">
-          {log.length > 0 ? (
-            <div className="space-y-1 text-xs">
-              <div className="text-ink2">Data terakhir diperbarui</div>
-              <div>
-                Harga harian:{" "}
-                {lastPrice ? (
-                  <span className="text-ink">{fmtDateTime(lastPrice.finished_at ?? lastPrice.started_at)}</span>
-                ) : (
-                  <span className="text-ink3">belum ada</span>
-                )}
-              </div>
-              <div>
-                Fundamental/lapkeu:{" "}
-                {lastFund ? (
-                  <span className="text-ink">{fmtDateTime(lastFund.finished_at ?? lastFund.started_at)}</span>
-                ) : (
-                  <span className="text-ink3">belum ada</span>
-                )}
-              </div>
-            </div>
-          ) : (
-            <Skeleton className="h-14" />
-          )}
-        </Card>
-      </div>
-
-      {rows && rows.length === 0 ? (
-        <Card>
-          <EmptyState
-            title="Belum ada data"
-            hint="Jalankan ingestion pertama kali: npm run ingest:quotes && npm run ingest:indexes && npm run ingest:history (lihat README), atau tunggu GitHub Actions selesai."
-          />
-        </Card>
-      ) : null}
-
-      {stats ? (
-        <div className="grid gap-4 lg:grid-cols-3">
-          <MoverCard title="Top Gainers" sub="nilai transaksi > Rp 1 M" rows={stats.gainers} metric={(r) => fmtPct(r.change_pct)} metricClass={(r) => dirClass(r.change_pct)} />
-          <MoverCard title="Top Losers" sub="nilai transaksi > Rp 1 M" rows={stats.losers} metric={(r) => fmtPct(r.change_pct)} metricClass={(r) => dirClass(r.change_pct)} />
-          <MoverCard title="Teraktif" sub="berdasar nilai transaksi" rows={stats.active} metric={(r) => fmtRpCompact(r.value)} />
-        </div>
-      ) : (
-        <div className="grid gap-4 lg:grid-cols-3">
-          {[0, 1, 2].map((i) => (
-            <Card key={i} className="p-5">
-              <Skeleton className="h-48" />
-            </Card>
-          ))}
-        </div>
-      )}
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-[opacity,transform] duration-500 ease-out ${
+        vis ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+      }`}
+    >
+      {children}
     </div>
   );
 }
 
-function MoverCard({
-  title,
-  sub,
-  rows,
-  metric,
-  metricClass,
-}: {
-  title: string;
-  sub: string;
-  rows: ScreenerRow[];
-  metric: (r: ScreenerRow) => string;
-  metricClass?: (r: ScreenerRow) => string;
-}) {
+function Shot({ src, alt }: { src: string; alt: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
   return (
-    <Card>
-      <CardHead title={title} sub={sub} />
-      <table className="w-full text-sm">
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.symbol} className="border-b border-line/60 last:border-0 hover:bg-panel2">
-              <td className="px-4 py-2">
-                <Link href={`/stock/${r.symbol}`} className="font-semibold text-ink hover:text-accent">
-                  {r.symbol}
-                </Link>
-                <div className="max-w-44 truncate text-[11px] text-ink3">{r.name}</div>
-              </td>
-              <td className="num px-2 py-2 text-right text-ink2">{fmtRp(r.price)}</td>
-              <td className={`num px-4 py-2 text-right font-medium ${metricClass?.(r) ?? ""}`}>
-                {metric(r)}
-              </td>
-            </tr>
+    <img
+      src={src}
+      alt={alt}
+      className="w-full rounded-xl border border-line shadow-2xl shadow-black/40"
+    />
+  );
+}
+
+const fitur = [
+  {
+    id: "screener",
+    img: "/img/screener.png",
+    alt: "Tabel screener fundamental indo-stock",
+    title: "Saring seluruh emiten dengan fundamental nyata",
+    body: "Screener memuat ±950 emiten IDX dengan rasio yang dihitung dari laporan keuangan, bukan angka tempelan. Filter, urutkan, dan ekspor ke CSV.",
+    points: [
+      "PER, PBV, ROE, ROA, DER, dividend yield, payout ratio, margin, pertumbuhan pendapatan",
+      "Filter sektor dan kapitalisasi dengan rentang bebas",
+      "Satu klik ke detail saham: chart, lapkeu kuartalan, dividen",
+    ],
+    cta: { href: "/screener", label: "Buka Screener" },
+  },
+  {
+    id: "backtest",
+    img: "/img/backtest.png",
+    alt: "Hasil backtest strategi dengan kurva ekuitas",
+    title: "Uji strategi pada 10 tahun data, bukan pada perasaan",
+    body: "Backtest engine jalan penuh di browser Anda: strategi saham tunggal sampai rotasi portofolio fundamental dengan rebalancing periodik, lengkap dengan biaya dan realisme pasar Indonesia.",
+    points: [
+      "MA cross, RSI, MACD, breakout untuk saham tunggal",
+      "Rotasi portofolio: filter fundamental dinilai ulang tiap rebalancing, ranking PER÷ROE, momentum, dan lainnya",
+      "Lot 100 lembar, komisi broker + slippage, benchmark IHSG",
+    ],
+    cta: { href: "/backtest", label: "Mulai Backtest" },
+  },
+  {
+    id: "portofolio",
+    img: "/img/stock-detail.png",
+    alt: "Detail saham dengan chart dan laporan keuangan",
+    title: "Dari riset ke eksekusi, tanpa risiko",
+    body: "Tiap emiten punya halaman lengkap: chart candlestick, 16+ rasio, lapkeu kuartalan & tahunan, riwayat dividen. Setelah yakin dengan strategi, latih eksekusinya di portofolio simulasi.",
+    points: [
+      "Paper trading dengan validasi server: kas dan lot dicek atomik",
+      "Fee broker otomatis (beli 0,15%, jual 0,25%) dan PnL live",
+      "Login Google, portofolio privat per akun",
+    ],
+    cta: { href: "/portofolio", label: "Buka Portofolio" },
+  },
+];
+
+export default function LandingPage() {
+  return (
+    <div className="space-y-24 pb-10">
+      {/* ---------- HERO ---------- */}
+      <section className="pt-10">
+        <div className="mx-auto max-w-3xl text-center">
+          <Reveal>
+            <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl">
+              Riset saham Indonesia,
+              <br />
+              dari data jadi keputusan.
+            </h1>
+          </Reveal>
+          <Reveal delay={80}>
+            <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-ink2">
+              Screener fundamental ±950 emiten IDX, backtest strategi atas 10 tahun data
+              historis dan laporan keuangan, plus simulasi trading dalam satu alur. Gratis
+              dan open source.
+            </p>
+          </Reveal>
+          <Reveal delay={160}>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Link href="/dashboard">
+                <Button variant="primary" size="md">
+                  Mulai Riset <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link href="/backtest">
+                <Button variant="outline" size="md">
+                  Uji Strategi
+                </Button>
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={220}>
+            <p className="mt-4 text-xs text-ink3">
+              Data: Yahoo Finance · MSN · idx.co.id via fzn0x/idx
+            </p>
+          </Reveal>
+        </div>
+        <Reveal delay={300}>
+          <div className="mt-12">
+            <Shot src="/img/dashboard.png" alt="Dashboard indo-stock dengan data IHSG" />
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---------- FITUR ---------- */}
+      {fitur.map((f, i) => (
+        <section key={f.id} className="grid items-center gap-10 lg:grid-cols-2">
+          <Reveal>
+            <div className={i % 2 === 1 ? "lg:order-2" : ""}>
+              <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{f.title}</h2>
+              <p className="mt-4 leading-relaxed text-ink2">{f.body}</p>
+              <ul className="mt-5 space-y-2.5">
+                {f.points.map((p) => (
+                  <li key={p} className="flex items-start gap-2.5 text-sm leading-relaxed text-ink2">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-up" />
+                    {p}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href={f.cta.href}
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
+              >
+                {f.cta.label} <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal delay={100}>
+            <div className={i % 2 === 1 ? "lg:order-1" : ""}>
+              <Shot src={f.img} alt={f.alt} />
+            </div>
+          </Reveal>
+        </section>
+      ))}
+
+      {/* ---------- METODOLOGI ---------- */}
+      <section>
+        <Reveal>
+          <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            Backtest yang jujur
+          </h2>
+          <p className="mt-4 max-w-2xl leading-relaxed text-ink2">
+            Angka bagus gampang dibuat. Yang sulit adalah backtest yang tidak menipu
+            dirinya sendiri, jadi aturan mainnya kami buat eksplisit:
+          </p>
+        </Reveal>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {[
+            ["Fundamental point-in-time", "Rasio dihitung ulang di tiap tanggal rebalancing dan hanya memakai laporan keuangan yang sudah dipublikasikan (lag 60 hari). Tidak ada lookahead bias."],
+            ["Total return", "Return dihitung dari harga yang disesuaikan split dan dividen, bukan harga nominal saja."],
+            ["Eksekusi realistis", "Sinyal bar t dieksekusi di penutupan bar t+1, lot 100 lembar, komisi broker dan slippage dipotong dari ekuitas."],
+            ["Bias diakui, bukan disembunyikan", "Survivorship bias universe dan keterbatasan riwayat provider ditampilkan apa adanya di halaman hasil."],
+          ].map(([t, d], i) => (
+            <Reveal key={t} delay={i * 60}>
+              <div className="h-full rounded-xl border border-line bg-panel p-5">
+                <div className="flex items-center gap-2">
+                  <Check className="h-4 w-4 text-up" />
+                  <h3 className="text-sm font-semibold">{t}</h3>
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink2">{d}</p>
+              </div>
+            </Reveal>
           ))}
-        </tbody>
-      </table>
-    </Card>
+        </div>
+      </section>
+
+      {/* ---------- STACK ---------- */}
+      <section className="rounded-2xl border border-line bg-panel px-6 py-10 sm:px-10">
+        <Reveal>
+          <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
+            <div>
+              <h2 className="text-2xl font-bold tracking-tight">Gratis, tanpa server</h2>
+              <p className="mt-4 max-w-2xl leading-relaxed text-ink2">
+                Aplikasi berjalan di Vercel, data dan login di Supabase free tier, pipeline
+                data terotomasi GitHub Actions, dan perhitungan backtest terjadi di browser
+                Anda. Tidak ada biaya server, tidak ada kartu kredit. Kode lengkapnya
+                open source under MIT.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2 text-xs text-ink3">
+                {["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "lightweight-charts", "fzn0x/idx"].map((t) => (
+                  <span key={t} className="rounded-md border border-line px-2 py-1">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <a
+              href="https://github.com/Leon24k/indostock"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-line bg-panel2 px-4 py-2.5 text-sm font-medium hover:border-line2"
+            >
+              <Github className="h-4 w-4" /> Lihat di GitHub
+            </a>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* ---------- CTA AKHIR ---------- */}
+      <section className="text-center">
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight">
+            Siap menguji strategi pertamamu?
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-ink2">
+            Mulai dari preset rotasi value-quality: PER maks 15, ROE min 12%, ranking
+            PER÷ROE, 10 saham, rebalancing kuartalan. Kurang dari satu menit sampai angkanya
+            keluar.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <Link href="/backtest">
+              <Button variant="primary" size="md">
+                Mulai Backtest <ArrowRight className="h-4 w-4" />
+              </Button>
+            </Link>
+            <Link href="/dashboard">
+              <Button variant="outline" size="md">
+                Lihat Pasar Sekarang
+              </Button>
+            </Link>
+          </div>
+        </Reveal>
+      </section>
+    </div>
   );
 }

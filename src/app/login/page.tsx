@@ -62,7 +62,7 @@ export default function LoginPage() {
           <Notice tone="info">
             Belum punya akses Google di project Supabase? Tambahkan domain aplikasi ini di
             Supabase → Authentication → URL Configuration → Redirect URLs.{" "}
-            <Link href="/" className="text-accent underline underline-offset-2">
+            <Link href="/dashboard" className="text-accent underline underline-offset-2">
               Kembali ke dashboard
             </Link>
           </Notice>

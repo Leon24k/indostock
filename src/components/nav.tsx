@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const links = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/screener", label: "Screener", icon: Table2 },
   { href: "/backtest", label: "Backtest", icon: FlaskConical },
   { href: "/portofolio", label: "Portofolio", icon: Wallet },
@@ -48,7 +48,7 @@ export function Nav() {
         </Link>
         <nav className="flex flex-1 items-center gap-1 overflow-x-auto">
           {links.map(({ href, label, icon: Icon }) => {
-            const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+            const active = pathname === href || (href !== "/" && pathname.startsWith(href));
             return (
               <Link
                 key={href}
