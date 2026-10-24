@@ -2,15 +2,15 @@
 
 # indo-stock
 
-**Riset & backtest saham Indonesia** — screener fundamental, backtest strategi point-in-time,
-dan simulasi trading untuk seluruh emiten IDX.
+**Indonesian stock research & backtesting** — fundamental screener, point-in-time strategy
+backtesting, and paper trading across the entire IDX universe.
 
 [![Ingest data IDX](https://github.com/Leon24k/indostock/actions/workflows/ingest.yml/badge.svg)](https://github.com/Leon24k/indostock/actions/workflows/ingest.yml)
 [![Next.js 15](https://img.shields.io/badge/Next.js_15-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
 [![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=black)](https://supabase.com)
-[![Lisensi: MIT](https://img.shields.io/badge/Lisensi-MIT-22c55e?style=flat-square)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](LICENSE)
 
 </div>
 
@@ -18,144 +18,146 @@ dan simulasi trading untuk seluruh emiten IDX.
 
 ![Dashboard](docs/img/dashboard.png)
 
-## Tentang
+## About
 
-indo-stock adalah platform riset pasar modal Indonesia yang berjalan di atas infrastruktur
-gratis tanpa server yang perlu dikelola: aplikasi di **Vercel**, data & autentikasi di
-**Supabase**, dan pipeline data terotomasi via **GitHub Actions**. Perhitungan backtest
-berat dijalankan langsung di browser pengguna — tanpa biaya komputasi server, tanpa batas
-waktu eksekusi.
+indo-stock is an Indonesian capital market research platform that runs entirely on free
+infrastructure with no servers to manage: the app on **Vercel**, data & authentication on
+**Supabase**, and an automated data pipeline on **GitHub Actions**. Heavy backtest
+computation runs directly in the user's browser — no server cost, no execution time limits.
 
-Data pasar digerakkan oleh [fzn0x/idx](https://github.com/fzn0x/idx) (Yahoo Finance, MSN
-Money, idx.co.id) dengan fallback provider otomatis.
+Market data is powered by [fzn0x/idx](https://github.com/fzn0x/idx) (Yahoo Finance, MSN
+Money, idx.co.id) with automatic provider fallback.
 
-## Fitur
+## Features
 
-| Fitur | Keterangan |
+| Feature | Details |
 |---|---|
-| **Screener fundamental** | ±950 emiten — PER, PBV, ROE, ROA, DER, dividend yield, payout ratio, margin, pertumbuhan pendapatan, PEG, kapitalisasi, sektor. Sortir, filter rentang, ekspor CSV |
-| **Detail saham** | Chart candlestick + volume, 16+ rasio fundamental, laporan keuangan kuartalan & tahunan (laba rugi, neraca, arus kas), riwayat dividen, watchlist |
-| **Backtest strategi** ⭐ | Dua mode — *saham tunggal* (MA cross, RSI, MACD, breakout, buy & hold) dan *rotasi portofolio* fundamental dengan rebalancing periodik |
-| **Simulasi trading** | Portofolio virtual dengan validasi server-side yang atomik (kas & lot), fee broker otomatis, PnL live, riwayat transaksi |
-| **Akun pengguna** | Login Google (Supabase Auth), data portofolio privat per user via Row Level Security |
-| **Mode demo** | Tanpa konfigurasi apa pun, aplikasi otomatis berjalan dengan dataset sintetis untuk pratinjau |
+| **Fundamental screener** | ~950 listed companies — P/E, P/B, ROE, ROA, DER, dividend yield, payout ratio, margins, revenue growth, PEG, market cap, sector. Sorting, range filters, CSV export |
+| **Stock profile** | Candlestick + volume chart, 16+ fundamental ratios, quarterly & annual financial statements (income, balance sheet, cash flow), dividend history, watchlist |
+| **Strategy backtesting** ⭐ | Two modes — *single stock* (MA cross, RSI, MACD, breakout, buy & hold) and *fundamental portfolio rotation* with periodic rebalancing |
+| **Paper trading** | Virtual portfolios with atomic server-side validation (cash & lot checks), automatic broker fees, live PnL, trade history |
+| **User accounts** | Google sign-in (Supabase Auth), per-user private data via Row Level Security |
+| **Demo mode** | With zero configuration, the app runs automatically on a synthetic dataset for UI preview |
 
 ## Backtest Engine
 
-Dibangun dari nol di TypeScript, berjalan sepenuhnya di browser, dengan unit test untuk
-komponen kritis (indikator, kalkulasi fundamental, simulasi portofolio, metrik).
+Built from scratch in TypeScript, executed fully client-side, with unit tests covering
+critical components (indicators, fundamental calculations, portfolio simulation, metrics).
 
-- **Fundamental point-in-time** — rasio dihitung ulang pada setiap tanggal rebalancing dan
-  hanya memakai laporan keuangan yang telah dipublikasikan (lag 60 hari) → **tanpa lookahead bias**
-- **Realisme pasar Indonesia** — lot 100 lembar, komisi broker + slippage per sisi, benchmark IHSG
-- **Total return** — dihitung dari harga yang disesuaikan split & dividen
-- **Metrik lengkap** — CAGR, Sharpe, Sortino, Calmar, max drawdown + durasi, win rate,
-  profit factor, exposure, turnover, heatmap return bulanan, kurva ekuitas vs benchmark
-- **Riwayat transaksi** — setiap buy/sell simulated tercatat beserta alasannya
+- **Point-in-time fundamentals** — ratios are recomputed at every rebalancing date using
+  only financial statements published by then (60-day reporting lag) → **no lookahead bias**
+- **Indonesian market realism** — 100-share lots, broker commission + slippage per side,
+  IHSG benchmark
+- **Total return** — computed from split- & dividend-adjusted prices
+- **Full metrics** — CAGR, Sharpe, Sortino, Calmar, max drawdown + duration, win rate,
+  profit factor, exposure, turnover, monthly return heatmap, equity curve vs benchmark
+- **Trade log** — every simulated buy/sell recorded with its reason
 
 ![Backtest](docs/img/backtest.png)
 
-## Galeri
+## Gallery
 
-| Screener | Detail Saham |
+| Screener | Stock Profile |
 |:---:|:---:|
-| ![Screener](docs/img/screener.png) | ![Detail saham](docs/img/stock-detail.png) |
+| ![Screener](docs/img/screener.png) | ![Stock profile](docs/img/stock-detail.png) |
 
-## Arsitektur
+## Architecture
 
 ```
   GitHub Actions (cron)                     Vercel (hobby)
  ┌───────────────────────────┐          ┌────────────────────────────┐
- │ binary idx (fzn0x/idx)    │          │ Next.js — app + /api/*     │
- │ quotes · history · lapkeu │  upsert  │ screener · backtest ·      │
- │ dividen · indeks          │ ───────► │ portofolio                 │
- └───────────────────────────┘          │ backtest engine (browser)  │
-                                        └─────────────┬──────────────┘
+ │ idx binary (fzn0x/idx)    │          │ Next.js — app + /api/*     │
+ │ quotes · history ·        │  upsert  │ screener · backtest ·      │
+ │ financials · dividends ·  │ ───────► │ paper trading              │
+ │ indexes                   │          │ backtest engine (browser)  │
+ └───────────────────────────┘          └─────────────┬──────────────┘
                                                       │
                                         Supabase (free tier)
                                         ├─ Auth — Google OAuth
-                                        └─ Postgres — harga historis, lapkeu,
-                                           dividen, portofolio user (RLS)
+                                        └─ Postgres — historical prices, financials,
+                                           dividends, user portfolios (RLS)
 ```
 
-| Layer | Teknologi |
+| Layer | Technology |
 |---|---|
 | Frontend & API | Next.js 15 (App Router), React 19, Tailwind CSS 4 |
-| Chart | lightweight-charts |
-| Database & Auth | Supabase (Postgres + RLS + Auth Google) |
-| Pipeline data | Node + binary Rust [fzn0x/idx](https://github.com/fzn0x/idx), GitHub Actions |
-| Engine backtest | TypeScript murni, client-side — `src/engine/` |
+| Charts | lightweight-charts |
+| Database & Auth | Supabase (Postgres + RLS + Google Auth) |
+| Data pipeline | Node + Rust binary [fzn0x/idx](https://github.com/fzn0x/idx), GitHub Actions |
+| Backtest engine | Pure TypeScript, client-side — `src/engine/` |
 
-## Memulai
+## Getting Started
 
-Prasyarat: Node.js 20+ dan project Supabase (free tier). Binary data `idx` otomatis
-terunduh saat `npm install`.
+Prerequisites: Node.js 20+ and a Supabase project (free tier). The `idx` data binary is
+downloaded automatically during `npm install`.
 
 ```bash
 npm install
-cp .env.example .env.local        # isi kredensial dari Supabase → Settings → API
+cp .env.example .env.local        # fill in credentials from Supabase → Settings → API
 ```
 
-Jalankan [`supabase/schema.sql`](supabase/schema.sql) di SQL Editor Supabase, lalu isi data:
+Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor, then seed
+the data:
 
 ```bash
-npm run ingest:quotes        # snapshot harga ±950 emiten
-npm run ingest:indexes       # benchmark IHSG & LQ45
-npm run ingest:history       # OHLCV historis (inkremental, backfill awal ±60 menit)
-npm run ingest:fundamentals  # snapshot fundamental per emiten
-npm run ingest:financials    # laporan keuangan kuartalan & tahunan
-npm run ingest:dividends     # riwayat dividen
+npm run ingest:quotes        # daily quote snapshot, ~950 tickers
+npm run ingest:indexes       # IHSG & LQ45 benchmarks
+npm run ingest:history       # historical OHLCV (incremental; initial backfill ~60 min)
+npm run ingest:fundamentals  # fundamental snapshot per ticker
+npm run ingest:financials    # quarterly & annual financial statements
+npm run ingest:dividends     # dividend history
 ```
 
-Semua perintah bersifat idempotent — aman dijalankan ulang (misal setelah kena rate limit
-provider). Backtest engine punya unit test: `npm run test:engine`.
+All commands are idempotent — safe to re-run (e.g. after hitting provider rate limits).
+The backtest engine ships with unit tests: `npm run test:engine`.
 
 ```bash
 npm run dev                   # http://localhost:3000
 ```
 
-## Otomasi Data
+## Data Automation
 
-Workflow [`ingest.yml`](.github/workflows/ingest.yml) berjalan otomatis di branch default
-(setelah secrets `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` diisi):
+The [`ingest.yml`](.github/workflows/ingest.yml) workflow runs automatically on the
+default branch (once the `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` secrets are set):
 
-| Jadwal | Job |
+| Schedule | Job |
 |---|---|
-| Senin–Jumat, 16.30 WIB | Harga harian, indeks, historis inkremental |
-| Sabtu, 17.00 WIB | Fundamental, laporan keuangan, dividen |
+| Mon–Fri, 16:30 WIB (UTC+7) | Daily quotes, indexes, incremental price history |
+| Saturday, 17:00 WIB | Fundamentals, financial statements, dividends |
 | Manual | Actions → *Ingest data IDX* → Run workflow (`daily` / `weekly` / `all`) |
 
-## Deploy
+## Deployment
 
-Import repo ke Vercel, set environment variable `NEXT_PUBLIC_SUPABASE_URL` dan
-`NEXT_PUBLIC_SUPABASE_ANON_KEY` (tanpa `service_role` — key itu hanya untuk pipeline),
-deploy. Setiap push ke `main` otomatis ter-deploy. Tambahkan domain produksi ke Redirect
-URLs Supabase.
+Import the repository into Vercel, set the environment variables
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` (never `service_role` —
+that key belongs to the pipeline only), and deploy. Every push to `main` deploys
+automatically. Add the production domain to the Supabase redirect URLs.
 
-## Metodologi & Batasan
+## Methodology & Limitations
 
-- Sinyal saham tunggal dieksekusi pada penutupan bar berikutnya (bukan bar yang sama);
-  rotasi portofolio rebalancing pada penutupan hari pertama tiap periode.
-- Rasio fundamental dari laporan kuartalan (TTM 4 kuartal) dengan lag publikasi 60 hari.
-- Batasan yang diakui dan ditampilkan di UI: universe berbasis listing saat ini
-  (survivorship bias), riwayat kuartalan provider ±4–5 tahun, eksekusi pada harga penutupan.
-- Data berasal dari pihak ketiga (Yahoo Finance/MSN/IDX) — untuk riset dan edukasi,
-  bukan nasihat investasi. Backtest tidak menjamin performa masa depan.
+- Single-stock signals execute on the next bar's close (never the signal bar); portfolio
+  rotation rebalances on the first trading day of each period.
+- Fundamental ratios derive from quarterly statements (4-quarter TTM) with a 60-day
+  publication lag.
+- Known limitations, disclosed in the UI: universe based on current listings (survivorship
+  bias), ~4–5 years of quarterly history from the provider, execution at closing prices.
+- Data comes from third parties (Yahoo Finance / MSN / IDX) — for research and education
+  only, not investment advice. Past backtest performance does not guarantee future results.
 
-## Struktur Proyek
+## Project Structure
 
 ```
 src/
-├─ app/          halaman (dashboard, screener, saham, backtest, portofolio)
-├─ components/   UI primitif, chart, navigasi
-├─ engine/       backtest engine — indikator, fundamental point-in-time, simulasi, metrik
-└─ lib/          klien Supabase, REST, tipe, format
-ingest/          pipeline data (memanggil binary idx)
-supabase/        skema database (DDL + RLS + RPC)
-.github/         workflow otomasi data
-scripts/         unit test engine
+├─ app/          pages (dashboard, screener, stock, backtest, portfolio)
+├─ components/   UI primitives, charts, navigation
+├─ engine/       backtest engine — indicators, point-in-time fundamentals, simulation, metrics
+└─ lib/          Supabase clients, REST layer, types, formatting
+ingest/          data pipeline (invokes the idx binary)
+supabase/        database schema (DDL + RLS + RPC)
+.github/         data automation workflows
+scripts/         engine unit tests
 ```
 
-## Lisensi
+## License
 
 [MIT](LICENSE) © 2026 Leon24k
