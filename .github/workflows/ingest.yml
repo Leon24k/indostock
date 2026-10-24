@@ -1,0 +1,78 @@
+name: Ingest data IDX
+
+# Otomasi data: jalankan setelah bursa tutup pada hari kerja (harga + indeks),
+# dan tiap Sabtu untuk fundamental/lapkeu/dividen (lebih lambat, rate-limit aman).
+on:
+  schedule:
+    - cron: "30 9 * * 1-5" # 16:30 WIB Sen-Jum
+    - cron: "0 10 * * 6" # 17:00 WIB Sabtu
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "Grup yang dijalankan: daily | weekly | all"
+        required: false
+        default: "daily"
+
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    if: >-
+      github.event_name == 'workflow_dispatch' && (github.event.inputs.jobs == 'daily' || github.event.inputs.jobs == 'all') ||
+      github.event.schedule == '30 9 * * 1-5'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Snapshot harga seluruh emiten
+        run: npm run ingest:quotes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Indeks (IHSG, LQ45)
+        run: npm run ingest:indexes
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Harga historis inkremental
+        run: npm run ingest:history
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+
+  weekly:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.jobs == 'weekly') ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.jobs == 'all') ||
+      github.event.schedule == '0 10 * * 6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Snapshot fundamental per emiten
+        run: npm run ingest:fundamentals
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Laporan keuangan kuartalan & tahunan
+        run: npm run ingest:financials
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      - name: Riwayat dividen
+        run: npm run ingest:dividends
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}

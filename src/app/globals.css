@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0c0f12;
+  --color-panel: #13171c;
+  --color-panel2: #191f26;
+  --color-line: #252c35;
+  --color-line2: #303944;
+  --color-ink: #e8ecf1;
+  --color-ink2: #9aa5b1;
+  --color-ink3: #5f6b78;
+  --color-up: #34d399;
+  --color-up2: #065f46;
+  --color-down: #f87171;
+  --color-down2: #7f1d1d;
+  --color-accent: #fbbf24;
+  --color-accent2: #78350f;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scrollbar-color: var(--color-line2) transparent;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-accent2);
+  color: var(--color-ink);
+}
+
+input,
+select,
+textarea {
+  caret-color: var(--color-accent);
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+a:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--color-line2);
+  border-radius: 8px;
+  border: 2px solid var(--color-bg);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
