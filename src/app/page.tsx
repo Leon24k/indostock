@@ -42,7 +42,7 @@ export default function DashboardPage() {
     return (
       <div className="mx-auto max-w-2xl py-10">
         <Notice tone="error">
-          Gagal memuat data: {err}. Pastikan <code>supabase/schema.sql</code> sudah dijalankan
+          Gagal memuat data: {err}. Pastikan migrasi awal <code>supabase/migrations</code> sudah dijalankan
           dan ingestion sudah berjalan minimal sekali.
         </Notice>
       </div>

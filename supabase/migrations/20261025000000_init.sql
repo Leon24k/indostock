@@ -1,7 +1,5 @@
--- ============================================================
--- indo-stock | Skema database Supabase
--- Jalankan seluruh file ini di Supabase Dashboard > SQL Editor
--- ============================================================
+-- Migration init: skema lengkap indo-stock (idempotent, aman dijalankan ulang).
+-- Tabel data pasar + view screener + tabel user + RLS + RPC paper trading.
 
 -- ---------- TABEL DATA PASAR (baca publik) ----------
 
@@ -137,8 +135,7 @@ from public.quotes_latest q
 join public.stocks s on s.symbol = q.symbol
 left join public.fundamentals_current f on f.symbol = q.symbol;
 
--- kolom `value` (nilai transaksi) = price × volume
-comment on view public.screener_data is 'price*volume sebagai approx nilai transaksi harian';
+-- kolom `value` (nilai transaksi) = price * volume
 
 -- ---------- TABEL USER (private per user) ----------
 
@@ -199,7 +196,6 @@ declare
   v_held double precision := 0;
   v_fee double precision;
   v_gross double precision;
-  r record;
 begin
   if v_user is null then
     raise exception 'NOT_AUTHENTICATED';
@@ -251,6 +247,14 @@ alter table public.financials      enable row level security;
 alter table public.dividends       enable row level security;
 alter table public.ingest_log      enable row level security;
 
+drop policy if exists "public read stocks"        on public.stocks;
+drop policy if exists "public read daily_prices"  on public.daily_prices;
+drop policy if exists "public read quotes_latest" on public.quotes_latest;
+drop policy if exists "public read fundamentals"  on public.fundamentals;
+drop policy if exists "public read financials"    on public.financials;
+drop policy if exists "public read dividends"     on public.dividends;
+drop policy if exists "public read ingest_log"    on public.ingest_log;
+
 create policy "public read stocks"        on public.stocks        for select to anon, authenticated using (true);
 create policy "public read daily_prices"  on public.daily_prices  for select to anon, authenticated using (true);
 create policy "public read quotes_latest" on public.quotes_latest for select to anon, authenticated using (true);
@@ -263,6 +267,11 @@ alter table public.portfolios       enable row level security;
 alter table public.trades           enable row level security;
 alter table public.watchlist        enable row level security;
 alter table public.saved_backtests  enable row level security;
+
+drop policy if exists "own portfolios" on public.portfolios;
+drop policy if exists "own trades" on public.trades;
+drop policy if exists "own watchlist" on public.watchlist;
+drop policy if exists "own saved_backtests" on public.saved_backtests;
 
 create policy "own portfolios" on public.portfolios
   for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);

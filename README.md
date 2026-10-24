@@ -97,8 +97,10 @@ npm install
 cp .env.example .env.local        # fill in credentials from Supabase -> Settings -> API
 ```
 
-Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor, then seed
-the data:
+Apply the database schema: run the initial migration
+[`supabase/migrations/20261025000000_init.sql`](supabase/migrations/20261025000000_init.sql)
+in the Supabase SQL Editor, or let CI apply it automatically once the `SUPABASE_DB_URL`
+secret is set. Then seed the data:
 
 ```bash
 npm run ingest:quotes        # daily quote snapshot, ~950 tickers
@@ -126,6 +128,13 @@ default branch (once the `SUPABASE_URL` & `SUPABASE_SERVICE_ROLE_KEY` secrets ar
 | Mon-Fri, 16:30 WIB (UTC+7) | Daily quotes, indexes, incremental price history |
 | Saturday, 17:00 WIB | Fundamentals, financial statements, dividends |
 | Manual | Actions -> *Ingest data IDX* -> Run workflow (`daily` / `weekly` / `all`) |
+
+Schema migrations in [`supabase/migrations/`](supabase/migrations) are applied automatically
+by [`migrate.yml`](.github/workflows/migrate.yml) on every push to `main` that touches the
+folder: add a new `<yyyymmddhhmmss>_name.sql` file, push, and CI runs `supabase db push`
+against the project (requires the `SUPABASE_DB_URL` secret, the session-pooler connection
+string from the Supabase *Connect* dialog). Applied migrations are tracked in
+`supabase_migrations.schema_migrations` and never run twice.
 
 ## Deployment
 
@@ -155,7 +164,7 @@ src/
 ├─ engine/       backtest engine: indicators, point-in-time fundamentals, simulation, metrics
 └─ lib/          Supabase clients, REST layer, types, formatting
 ingest/          data pipeline (invokes the idx binary)
-supabase/        database schema (DDL + RLS + RPC)
+supabase/        database migrations (DDL + RLS + RPC), auto-applied by CI
 .github/         data automation workflows
 scripts/         engine unit tests
 ```
