@@ -410,6 +410,28 @@ async function ingestIndexes() {
         volume: c.volume,
       }));
       rows += await upsert("daily_prices", priceRows, "symbol,date");
+      // Snapshot quote indeks untuk fallback live (dashboard) saat Yahoo menolak.
+      const last = priceRows[priceRows.length - 1];
+      const prev = priceRows[priceRows.length - 2];
+      if (last && prev) {
+        rows += await upsert(
+          "quotes_latest",
+          [{
+            symbol: t.symbol,
+            price: last.close,
+            change: last.close - prev.close,
+            change_pct: prev.close ? (last.close / prev.close - 1) * 100 : null,
+            previous_close: prev.close,
+            open: last.open ?? null,
+            day_high: last.high ?? null,
+            day_low: last.low ?? null,
+            volume: last.volume ?? null,
+            market_state: "CLOSED",
+            updated_at: new Date().toISOString(),
+          }],
+          "symbol",
+        );
+      }
       console.log(`indexes: ${t.symbol} ${priceRows.length} baris`);
     }
     await logFinish(logId, true, rows);

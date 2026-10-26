@@ -26,7 +26,9 @@ export default function DashboardPage() {
 
   const stats = useMemo(() => {
     if (!rows) return null;
-    const withChg = rows.filter((r) => r.change_pct != null && r.price != null);
+    const withChg = rows.filter(
+      (r) => r.change_pct != null && r.price != null && r.sector !== "INDEX",
+    );
     const advancing = withChg.filter((r) => (r.change_pct ?? 0) > 0).length;
     const declining = withChg.filter((r) => (r.change_pct ?? 0) < 0).length;
     const liquid = withChg.filter((r) => (r.value ?? 0) > 1e9);

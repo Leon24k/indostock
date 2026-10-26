@@ -53,7 +53,7 @@ export default function ScreenerPage() {
 
   const filtered = useMemo(() => {
     if (!rows) return [];
-    let out = rows;
+    let out = rows.filter((r) => r.sector !== "INDEX");
     if (q.trim()) {
       const needle = q.trim().toLowerCase();
       out = out.filter(
